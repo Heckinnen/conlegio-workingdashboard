@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UG-Gründung Projektplan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5F2EC;
+  --surface: #FFFFFF;
+  --surface2: #EDEAE2;
+  --ink: #1A1814;
+  --ink2: #5A5750;
+  --ink3: #9A968E;
+  --accent: #1D6A50;
+  --accent-light: #E0F0EA;
+  --amber: #B87333;
+  --amber-light: #FDF3E7;
+  --blue: #1A4A72;
+  --blue-light: #E5EEF6;
+  --coral: #C0432A;
+  --coral-light: #FBE9E5;
+  --purple: #4A3580;
+  --purple-light: #EEEAF8;
+  --border: #D8D4CC;
+  --radius: 8px;
+  --mono: 'DM Mono', monospace;
+  --serif: 'Fraunces', serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+header {
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+header h1 {
+  font-family: var(--serif);
+  font-size: 2.4rem;
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.1;
+  margin-bottom: 0.4rem;
+}
+
+header h1 span {
+  font-style: normal;
+  font-weight: 600;
+}
+
+.subtitle {
+  font-size: 11px;
+  color: var(--ink3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nav {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 2rem;
+  background: var(--surface2);
+  border-radius: var(--radius);
+  padding: 3px;
+  width: fit-content;
+}
+
+.nav-btn {
+  padding: 7px 18px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink2);
+  border-radius: 6px;
+  transition: all 0.15s;
+  letter-spacing: 0.02em;
+}
+.nav-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 500;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.nav-btn:hover:not(.active) { color: var(--ink); }
+
+.view { display: none; }
+.view.active { display: block; }
+
+/* PROGRESS BAR */
+.progress-section {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.75rem;
+}
+
+.progress-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink3);
+}
+
+.progress-pct {
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: var(--accent);
+}
+
+.pbar-track {
+  height: 4px;
+  background: var(--surface2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.pbar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 99px;
+  transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  width: 0%;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+}
+
+.stat-card .lbl {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink3);
+  margin-bottom: 4px;
+}
+
+.stat-card .val {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--ink);
+}
+
+.stat-card.accent .val { color: var(--accent); }
+.stat-card.amber .val { color: var(--amber); }
+
+/* PHASE GROUPS */
+.phase-group {
+  margin-bottom: 1.25rem;
+}
+
+.phase-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.5rem 0 0.4rem;
+  margin-bottom: 4px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.phase-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.phase-title {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+  color: var(--ink2);
+  flex: 1;
+}
+
+.phase-count {
+  font-size: 10px;
+  color: var(--ink3);
+}
+
+.phase-chevron {
+  font-size: 10px;
+  color: var(--ink3);
+  transition: transform 0.2s;
+}
+
+.phase-header.collapsed .phase-chevron { transform: rotate(-90deg); }
+
+.task-list { }
+.task-list.collapsed { display: none; }
+
+.task-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 4px;
+  transition: opacity 0.2s;
+  cursor: pointer;
+}
+
+.task-row:hover { border-color: var(--ink3); }
+.task-row.done { opacity: 0.5; }
+.task-row.done .task-name { text-decoration: line-through; }
+
+.task-check {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 3px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.task-row.done .task-check {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.task-check-mark {
+  width: 8px;
+  height: 8px;
+  opacity: 0;
+  fill: none;
+  stroke: white;
+  stroke-width: 2;
+}
+
+.task-row.done .task-check-mark { opacity: 1; }
+
+.task-body { flex: 1; min-width: 0; }
+.task-name { font-size: 13px; color: var(--ink); line-height: 1.4; }
+.task-meta { font-size: 11px; color: var(--ink3); margin-top: 3px; display: flex; gap: 12px; flex-wrap: wrap; }
+.task-tip { font-size: 11px; color: var(--ink3); font-style: italic; }
+
+.tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+/* GANTT */
+.gantt-wrap {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.gantt-header-row {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  padding: 8px 0 8px 200px;
+}
+
+.gantt-wk {
+  flex: 1;
+  text-align: center;
+  font-size: 10px;
+  color: var(--ink3);
+  letter-spacing: 0.04em;
+}
+
+.gantt-phase-sep {
+  padding: 6px 12px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+  color: var(--ink3);
+  background: var(--bg);
+  border-bottom: 0.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gantt-row {
+  display: flex;
+  align-items: center;
+  border-bottom: 0.5px solid var(--border);
+  min-height: 36px;
+}
+
+.gantt-row:last-child { border-bottom: none; }
+
+.gantt-label {
+  width: 200px;
+  flex-shrink: 0;
+  padding: 0 12px;
+  font-size: 12px;
+  color: var(--ink2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gantt-bar-area {
+  flex: 1;
+  position: relative;
+  height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+.gantt-grid-line {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 0.5px;
+  background: var(--border);
+  opacity: 0.5;
+}
+
+.gantt-bar {
+  position: absolute;
+  height: 18px;
+  border-radius: 3px;
+  opacity: 0.88;
+}
+
+/* BUDGET */
+.budget-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+
+@media(max-width:600px){ .budget-section{ grid-template-columns:1fr; } }
+
+.budget-card {
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.budget-card-head {
+  padding: 0.75rem 1rem;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink3);
+  border-bottom: 0.5px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+}
+
+.budget-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 1rem;
+  border-bottom: 0.5px solid var(--border);
+  font-size: 12px;
+}
+
+.budget-item:last-child { border-bottom: none; }
+.budget-item-name { color: var(--ink2); }
+.budget-item-val { font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+.budget-total {
+  padding: 10px 1rem;
+  display: flex;
+  justify-content: space-between;
+  background: var(--bg);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.budget-total .t-label { color: var(--ink3); font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
+.budget-total .t-val { font-family: var(--serif); font-size: 1.2rem; font-weight: 300; color: var(--ink); }
+
+/* RISKS */
+.risk-row {
+  display: grid;
+  grid-template-columns: 1fr 60px 1fr;
+  gap: 0;
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 6px;
+  overflow: hidden;
+}
+
+.risk-cell {
+  padding: 10px 12px;
+  font-size: 12px;
+  border-right: 0.5px solid var(--border);
+}
+
+.risk-cell:last-child { border-right: none; }
+.risk-name { color: var(--ink); }
+.risk-mass { color: var(--ink2); }
+
+.risk-wkt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.wkt-hoch { background: var(--coral-light); color: var(--coral); }
+.wkt-mittel { background: var(--amber-light); color: var(--amber); }
+.wkt-niedrig { background: var(--accent-light); color: var(--accent); }
+
+.reset-btn {
+  background: none;
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink3);
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.04em;
+}
+.reset-btn:hover { border-color: var(--coral); color: var(--coral); }
+
+.section-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink3);
+  margin-bottom: 0.75rem;
+  margin-top: 1.5rem;
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+<header>
+  <h1>UG-Gründung <span>Projektplan</span></h1>
+  <div class="subtitle">Checkliste &middot; Gantt &middot; Budget &middot; Risiken</div>
+</header>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showView('tracker')">Tracker</button>
+  <button class="nav-btn" onclick="showView('gantt')">Zeitplan</button>
+  <button class="nav-btn" onclick="showView('budget')">Budget</button>
+  <button class="nav-btn" onclick="showView('risiken')">Risiken</button>
+</nav>
+
+<!-- TRACKER VIEW -->
+<div class="view active" id="view-tracker">
+
+  <div class="progress-section">
+    <div class="progress-meta">
+      <span class="progress-label">Gesamtfortschritt</span>
+      <span class="progress-pct" id="pct-display">0 %</span>
+    </div>
+    <div class="pbar-track"><div class="pbar-fill" id="pbar"></div></div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="lbl">Gesamt</div><div class="val" id="s-total">0</div></div>
+    <div class="stat-card accent"><div class="lbl">Erledigt</div><div class="val" id="s-done">0</div></div>
+    <div class="stat-card"><div class="lbl">Offen</div><div class="val" id="s-open">0</div></div>
+    <div class="stat-card amber"><div class="lbl">Mindest-Kosten</div><div class="val">~620 €</div></div>
+  </div>
+
+  <div id="task-groups"></div>
+
+  <div style="margin-top:1rem">
+    <button class="reset-btn" onclick="resetAll()">Alle zurücksetzen</button>
+  </div>
+</div>
+
+<!-- GANTT VIEW -->
+<div class="view" id="view-gantt">
+  <div class="gantt-wrap" id="gantt-container"></div>
+</div>
+
+<!-- BUDGET VIEW -->
+<div class="view" id="view-budget">
+  <div class="section-label">Einmalige Gründungskosten</div>
+  <div class="budget-section">
+    <div class="budget-card">
+      <div class="budget-card-head"><span>Posten</span><span>Kosten</span></div>
+      <div class="budget-item"><span class="budget-item-name">Notar (Musterprotokoll)</span><span class="budget-item-val">100–200 €</span></div>
+      <div class="budget-item"><span class="budget-item-name">Notar (individuelle Satzung)</span><span class="budget-item-val">250–500 €</span></div>
+      <div class="budget-item"><span class="budget-item-name">Handelsregistereintrag</span><span class="budget-item-val">150–200 €</span></div>
+      <div class="budget-item"><span class="budget-item-name">Gewerbeanmeldung</span><span class="budget-item-val">20–65 €</span></div>
+      <div class="budget-item"><span class="budget-item-name">Steuerberater (Gründung)</span><span class="budget-item-val">300–800 €</span></div>
+      <div class="budget-total"><span class="t-label">Gesamt (einmalig)</span><span class="t-val">620–1.565 €</span></div>
+    </div>
+    <div class="budget-card">
+      <div class="budget-card-head"><span>Laufende Kosten</span><span>p.a.</span></div>
+      <div class="budget-item"><span class="budget-item-name">Buchhaltungssoftware</span><span class="budget-item-val">ab 84 €</span></div>
+      <div class="budget-item"><span class="budget-item-name">Geschäftskonto</span><span class="budget-item-val">0–180 €</span></div>
+      <div class="budget-item"><span class="budget-item-name">Betriebshaftpflicht</span><span class="budget-item-val">ab 100 €</span></div>
+      <div class="budget-item"><span class="budget-item-name">Jahresabschluss (StB)</span><span class="budget-item-val">500–1.500 €</span></div>
+      <div class="budget-item"><span class="budget-item-name">IHK / HWK Beitrag</span><span class="budget-item-val">ab 0 €</span></div>
+      <div class="budget-total"><span class="t-label">Gesamt (laufend/J.)</span><span class="t-val">680–1.860 €</span></div>
+    </div>
+  </div>
+  <div class="section-label">Hinweise</div>
+  <div style="background:var(--surface);border:0.5px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;font-size:12px;color:var(--ink2);line-height:1.9">
+    <div>→ Das Stammkapital (mind. 1 €, empfohlen 500–1.000 €) bleibt in der Gesellschaft – es ist kein Kostenpunkt.</div>
+    <div>→ 25 % des Jahresgewinns müssen in eine gesetzliche Rücklage bis 25.000 € Stammkapital fließen.</div>
+    <div>→ Musterprotokoll spart Notarkosten, ist aber nur für max. 3 Gesellschafter und 1 Geschäftsführer geeignet.</div>
+    <div>→ Ohne Steuerberater ist ein vollständiger Jahresabschluss schwer selbst zu erstellen.</div>
+  </div>
+</div>
+
+<!-- RISIKEN VIEW -->
+<div class="view" id="view-risiken">
+  <div class="section-label">Risikoregister</div>
+  <div id="risk-list"></div>
+</div>
+
+</div>
+
+<script>
+const STORAGE_KEY = 'ug_tracker_v1';
+
+const phases = [
+  { name: "Vorbereitung", color: "#378ADD", tasks: [
+    { id:"g1", name:"Geschäftsidee & Gesellschaftszweck festlegen", frist:"Woche 1", kosten:"–", tip:"Muss exakt so im Gesellschaftsvertrag stehen" },
+    { id:"g2", name:"Firmennamen prüfen (Handelsregister + Datenbank)", frist:"Woche 1", kosten:"–", tip:"Verwechslungsgefahr mit bestehenden Firmen vermeiden" },
+    { id:"g3", name:"Domain & Social-Media-Handles sichern", frist:"Woche 1", kosten:"5–20 €/J.", tip:"Vor Namensbekanntmachung registrieren" },
+    { id:"g4", name:"Musterprotokoll vs. individuelle Satzung entscheiden", frist:"Woche 2", kosten:"–", tip:"Musterprotokoll: günstiger, aber nur für einfache Strukturen" },
+    { id:"g5", name:"Gesellschaftsvertrag erstellen", frist:"Woche 2", kosten:"–", tip:"Bei komplexen Strukturen Anwalt hinzuziehen" },
+  ]},
+  { name: "Notar & Gründung", color: "#1D9E75", tasks: [
+    { id:"n1", name:"Notartermin vereinbaren (2–3 Wochen Vorlaufzeit!)", frist:"Woche 2", kosten:"–", tip:"Personalausweis aller Gesellschafter mitbringen" },
+    { id:"n2", name:"Notarielle Beurkundung", frist:"Woche 2–3", kosten:"250–500 €", tip:"Kontoauszug für Stammkapital-Nachweis aufbewahren" },
+    { id:"n3", name:"Geschäftskonto eröffnen", frist:"Woche 3", kosten:"0–15 €/M.", tip:"IBAN wird für Stammkapital-Einzahlung benötigt" },
+    { id:"n4", name:"Stammkapital einzahlen (mind. 1 €)", frist:"Woche 3", kosten:"–", tip:"Konto bis HR-Eintrag unangetastet lassen" },
+    { id:"n5", name:"Geschäftsführer-Anstellungsvertrag (optional)", frist:"Woche 3", kosten:"–", tip:"Steuerlich relevant bei GF-Gehalt" },
+  ]},
+  { name: "Behörden & Ämter", color: "#BA7517", tasks: [
+    { id:"b1", name:"Handelsregistereintrag (über Notar eingereicht)", frist:"Woche 3–8", kosten:"150–200 €", tip:"Wartezeit 2–6 Wochen – bis dahin nur als 'i.G.' fakturieren" },
+    { id:"b2", name:"Gewerbeanmeldung beim Gewerbeamt", frist:"Nach HR-Eintrag", kosten:"20–65 €", tip:"Online oder vor Ort möglich" },
+    { id:"b3", name:"Steuerlichen Fragebogen (Finanzamt) ausfüllen", frist:"Nach HR-Eintrag", kosten:"–", tip:"Kommt meist automatisch per Post" },
+    { id:"b4", name:"Steuernummer beantragen", frist:"Nach HR-Eintrag", kosten:"–", tip:"Vorläufige Nutzung für Rechnungen möglich" },
+    { id:"b5", name:"Umsatzsteuer-ID beim BZSt beantragen", frist:"Optional / sofort", kosten:"–", tip:"Pflicht bei Geschäften mit EU-Ausland" },
+    { id:"b6", name:"IHK / HWK Pflichtmitgliedschaft anmelden", frist:"Nach Gewerbe", kosten:"ab 0 €/J.", tip:"Beitrag nach Umsatz gestaffelt" },
+    { id:"b7", name:"Transparenzregister: wirtschaftlich Berechtigte", frist:"Nach HR-Eintrag", kosten:"–", tip:"Pflicht für alle GmbH/UG" },
+  ]},
+  { name: "Finanzen & Verwaltung", color: "#534AB7", tasks: [
+    { id:"f1", name:"Buchhaltungssoftware einrichten (z.B. lexoffice)", frist:"Woche 4–5", kosten:"ab 84 €/J.", tip:"Belege von Beginn an digital erfassen" },
+    { id:"f2", name:"Steuerberater engagieren", frist:"Woche 4–5", kosten:"variabel", tip:"Empfehlenswert spätestens beim 1. Jahresabschluss" },
+    { id:"f3", name:"Betriebshaftpflicht prüfen & abschließen", frist:"Woche 5", kosten:"ab 100 €/J.", tip:"Branche entscheidet über notwendigen Umfang" },
+    { id:"f4", name:"25%-Rücklage aus Gewinn planen", frist:"laufend", kosten:"–", tip:"Pflicht bis Stammkapital 25.000 € erreicht" },
+    { id:"f5", name:"Jahresabschluss erstellen lassen", frist:"jährlich", kosten:"500–1.500 €", tip:"Spätestens 11 Monate nach Geschäftsjahresende" },
+  ]},
+];
+
+const ganttData = [
+  { phase:"Vorbereitung", color:"#378ADD", items:[
+    {label:"Idee & Zweck", start:0, dur:1},
+    {label:"Firmenname prüfen", start:0, dur:1},
+    {label:"Domain sichern", start:0.5, dur:0.5},
+    {label:"Satzung vorbereiten", start:1, dur:1},
+  ]},
+  { phase:"Notar & Gründung", color:"#1D9E75", items:[
+    {label:"Notartermin buchen", start:1, dur:1.5},
+    {label:"Beurkundung", start:2, dur:0.5},
+    {label:"Geschäftskonto", start:2, dur:1},
+    {label:"Stammkapital einzahlen", start:2.5, dur:0.5},
+  ]},
+  { phase:"Behörden & Ämter", color:"#BA7517", items:[
+    {label:"HR-Eintrag (Wartezeit)", start:3, dur:5},
+    {label:"Gewerbeanmeldung", start:7.5, dur:0.5},
+    {label:"Finanzamt-Fragebogen", start:7.5, dur:1},
+    {label:"Steuernummer / USt-ID", start:8.5, dur:1.5},
+    {label:"IHK / Transparenzreg.", start:8, dur:0.5},
+  ]},
+  { phase:"Finanzen & Verwaltung", color:"#534AB7", items:[
+    {label:"Buchhaltungssoftware", start:3, dur:1},
+    {label:"Steuerberater", start:3.5, dur:1.5},
+    {label:"Betriebshaftpflicht", start:4, dur:1},
+    {label:"Jahresabschluss / lfd.", start:9, dur:3},
+  ]},
+];
+
+const risks = [
+  { name:"Firmenname bereits vergeben", wkt:"Mittel", mass:"Alternativen vorab bereithalten, Handelsregister prüfen" },
+  { name:"Notartermin verzögert sich", wkt:"Mittel", mass:"Mindestens 3 Wochen Vorlaufzeit einplanen" },
+  { name:"HR-Eintrag dauert länger als erwartet", wkt:"Hoch", mass:"Als 'UG i.G.' fakturieren bis Eintrag erfolgt" },
+  { name:"Finanzamt meldet sich nicht", wkt:"Mittel", mass:"Nach 6 Wochen aktiv beim Finanzamt nachfragen" },
+  { name:"Stammkapital vor HR-Eintrag entnommen", wkt:"Hoch", mass:"Konto bis zum Eintrag vollständig unangetastet lassen" },
+  { name:"Buchhaltung / Rücklagenpflicht vernachlässigt", wkt:"Mittel", mass:"25%-Pflicht ab erstem Gewinn einhalten, StB einschalten" },
+  { name:"Musterprotokoll ungeeignet", wkt:"Niedrig", mass:"Bei mehreren GF oder Sonderregelungen ind. Satzung wählen" },
+];
+
+// State
+let state = {};
+
+function loadState() {
+  try { state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch(e) { state = {}; }
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+function buildTracker() {
+  const container = document.getElementById('task-groups');
+  let total = 0;
+  phases.forEach(phase => {
+    const group = document.createElement('div');
+    group.className = 'phase-group';
+
+    const header = document.createElement('div');
+    header.className = 'phase-header';
+    header.innerHTML = `
+      <div class="phase-dot" style="background:${phase.color}"></div>
+      <span class="phase-title">${phase.name}</span>
+      <span class="phase-count">${phase.tasks.length} Aufgaben</span>
+      <span class="phase-chevron">▾</span>
+    `;
+    header.onclick = () => {
+      header.classList.toggle('collapsed');
+      list.classList.toggle('collapsed');
+    };
+
+    const list = document.createElement('div');
+    list.className = 'task-list';
+
+    phase.tasks.forEach(task => {
+      total++;
+      const row = document.createElement('div');
+      row.className = 'task-row' + (state[task.id] ? ' done' : '');
+      row.dataset.id = task.id;
+      row.innerHTML = `
+        <div class="task-check">
+          <svg class="task-check-mark" viewBox="0 0 10 10"><polyline points="1.5,5 4,7.5 8.5,2.5"/></svg>
+        </div>
+        <div class="task-body">
+          <div class="task-name">${task.name}</div>
+          <div class="task-meta">
+            <span>Frist: ${task.frist}</span>
+            ${task.kosten !== '–' ? `<span>Kosten: ${task.kosten}</span>` : ''}
+          </div>
+          ${task.tip ? `<div class="task-tip">${task.tip}</div>` : ''}
+        </div>
+      `;
+      row.onclick = () => toggleTask(task.id);
+      list.appendChild(row);
+    });
+
+    group.appendChild(header);
+    group.appendChild(list);
+    container.appendChild(group);
+  });
+  document.getElementById('s-total').textContent = total;
+  updateStats();
+}
+
+function toggleTask(id) {
+  state[id] = !state[id];
+  saveState();
+  const row = document.querySelector(`.task-row[data-id="${id}"]`);
+  if (row) row.classList.toggle('done', !!state[id]);
+  updateStats();
+}
+
+function updateStats() {
+  const allIds = phases.flatMap(p => p.tasks.map(t => t.id));
+  const total = allIds.length;
+  const done = allIds.filter(id => state[id]).length;
+  const pct = total ? Math.round(done/total*100) : 0;
+  document.getElementById('s-done').textContent = done;
+  document.getElementById('s-open').textContent = total - done;
+  document.getElementById('pct-display').textContent = pct + ' %';
+  document.getElementById('pbar').style.width = pct + '%';
+}
+
+function resetAll() {
+  if (!confirm('Alle Aufgaben auf "Offen" zurücksetzen?')) return;
+  state = {};
+  saveState();
+  document.querySelectorAll('.task-row').forEach(r => r.classList.remove('done'));
+  updateStats();
+}
+
+function buildGantt() {
+  const WEEKS = 12;
+  const container = document.getElementById('gantt-container');
+  let html = `<div class="gantt-header-row">`;
+  for (let i = 1; i <= WEEKS; i++) html += `<div class="gantt-wk">KW ${i}</div>`;
+  html += `</div>`;
+
+  ganttData.forEach(phase => {
+    html += `<div class="gantt-phase-sep"><span style="width:8px;height:8px;border-radius:50%;background:${phase.color};display:inline-block"></span>${phase.phase}</div>`;
+    phase.items.forEach(item => {
+      const leftPct = (item.start / WEEKS * 100).toFixed(2);
+      const widthPct = (item.dur / WEEKS * 100).toFixed(2);
+      let gridLines = '';
+      for (let i = 0; i <= WEEKS; i++) {
+        gridLines += `<div class="gantt-grid-line" style="left:${(i/WEEKS*100).toFixed(2)}%"></div>`;
+      }
+      html += `
+        <div class="gantt-row">
+          <div class="gantt-label" title="${item.label}">${item.label}</div>
+          <div class="gantt-bar-area">
+            ${gridLines}
+            <div class="gantt-bar" style="left:${leftPct}%;width:${widthPct}%;background:${phase.color}"></div>
+          </div>
+        </div>`;
+    });
+  });
+
+  container.innerHTML = html;
+}
+
+function buildRisks() {
+  const container = document.getElementById('risk-list');
+  risks.forEach(r => {
+    const cls = r.wkt === 'Hoch' ? 'wkt-hoch' : r.wkt === 'Mittel' ? 'wkt-mittel' : 'wkt-niedrig';
+    container.innerHTML += `
+      <div class="risk-row">
+        <div class="risk-cell risk-name">${r.name}</div>
+        <div class="risk-cell risk-wkt ${cls}">${r.wkt}</div>
+        <div class="risk-cell risk-mass">${r.mass}</div>
+      </div>`;
+  });
+}
+
+function showView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    if (b.getAttribute('onclick').includes(name)) b.classList.add('active');
+  });
+}
+
+loadState();
+buildTracker();
+buildGantt();
+buildRisks();
+</script>
+</body>
+</html>
